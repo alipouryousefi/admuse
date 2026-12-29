@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * AdMuse design tokens. This file is the only place a raw color, font, size,
+ * radius or glow may appear. `static` keeps every token in the CSS, even when
+ * no class uses it yet. See them all at /design-system in development.
+ */
+@theme static {
+  /* Clear Tailwind's defaults, so an off-system class produces nothing. */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --tracking-*: initial;
+
+  /* Brand colors */
+  --color-cream: #faf6ed;
+  --color-ink: #0b0f1a;
+  --color-mint: #cdefe4;
+  --color-teal: #6ecfc0;
+  --color-yellow: #ffd45c;
+
+  /* Supporting colors */
+  --color-teal-vivid: #02c2b6;
+  --color-mint-soft: #daefe1;
+  --color-mint-faint: #eaefe7;
+  --color-stone: #efeee6;
+  --color-ink-muted: #4b515c;
+  --color-line: #d0d0cd;
+  --color-line-strong: #5e636b;
+  --color-barcode: #aaaaa9;
+  --color-danger: #b3261e;
+  --color-white: #ffffff;
+
+  /* Hover shades, mixed from the colors above */
+  --color-ink-hover: color-mix(in oklab, var(--color-ink) 85%, var(--color-cream));
+  --color-yellow-hover: color-mix(in oklab, var(--color-yellow) 92%, var(--color-ink));
+  --color-mint-soft-hover: color-mix(in oklab, var(--color-mint-soft) 92%, var(--color-ink));
+
+  /* Fonts, loaded in app/layout.tsx */
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --default-font-family: var(--font-body);
+
+  /* Text sizes */
+  --text-hero: 5rem;
+  --text-hero--line-height: 4.75rem;
+  --text-hero--font-weight: 700;
+  --text-hero-phone: 3rem;
+  --text-hero-phone--line-height: 2.875rem;
+  --text-hero-phone--font-weight: 700;
+  --text-h1: 3rem;
+  --text-h1--line-height: 3.25rem;
+  --text-h1--font-weight: 700;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.75rem;
+  --text-h2--font-weight: 600;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.75rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --tracking-wide: 0.2em;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 999px;
+
+  /* Spacing. The 8 pt scale is steps 2, 4, 6, 8 and 12 of this 4 px unit. */
+  --spacing: 4px;
+  --spacing-control-sm: 32px;
+  --spacing-control-md: 40px;
+  --spacing-control-lg: 48px;
+
+  /* The full desktop layout needs this much room */
+  --breakpoint-wide: 88.5rem;
+
+  /* Strokes */
+  --stroke-width-thin: 1px;
+  --stroke-width-icon: 1.5px;
+  --stroke-width-bold: 2px;
+  --default-border-width: var(--stroke-width-thin);
+
+  /* Glows */
+  --glow-streak: radial-gradient(
+    closest-side,
+    var(--color-teal-vivid),
+    var(--color-teal) 40%,
+    var(--color-mint) 75%,
+    transparent
+  );
+  --glow-streak-blur: 8px;
+  --glow-line: linear-gradient(90deg, var(--color-teal-vivid) 40%, var(--color-mint));
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: light;
+  }
+
+  /* Fingers need 44 px targets, so the standard control grows on phones. */
+  @media (width < 48rem) {
+    :root {
+      --spacing-control-md: 44px;
+    }
+  }
+
+  body {
+    @apply bg-cream text-body text-ink antialiased;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility focus-ring {
+  outline: var(--stroke-width-bold) solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@utility glow-streak {
+  background: var(--glow-streak);
+  filter: blur(var(--glow-streak-blur));
+}
+
+@utility glow-line {
+  background: var(--glow-line);
+}
+
+/*
+ * Interaction states. Each one matches the real state, or a `data-show`
+ * attribute that only /design-system sets to show the states side by side.
+ */
+@custom-variant hov {
+  @media (hover: hover) {
+    &:hover:not(:disabled, :has(:disabled), [aria-disabled="true"]) {
+      @slot;
+    }
+  }
+  &[data-show~="hover"] {
+    @slot;
+  }
+}
+
+@custom-variant foc {
+  &:focus-visible,
+  &:has(> input:focus-visible),
+  &[data-show~="focus"] {
+    @slot;
+  }
+}
+
+@custom-variant press {
+  &:active:not(:disabled, :has(:disabled), [aria-disabled="true"]),
+  &[data-show~="pressed"] {
+    @slot;
+  }
+}
+
+@custom-variant off {
+  &:disabled,
+  &:has(> input:disabled),
+  &[aria-disabled="true"] {
+    @slot;
+  }
 }
