@@ -1,6 +1,6 @@
 # 01 · Design system
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -79,19 +79,21 @@ Tailwind's default colors, radii, shadows and text sizes are cleared (`--color-*
 | Text | `text-hero` | 80 / 76, bold | page title (phone 48 / 46) |
 | | `text-h1` | 48 / 52, bold | H1 |
 | | `text-h2` | 24 / 28, semibold | H2 and panel titles |
+| | `text-lead` | 20 / 28 | hero subtitle |
 | | `text-body` | 16 / 24 | body, buttons, fields |
 | | `text-small` | 14 / 20 | tags, captions |
 | | `text-caption` | 12 / 16 | type notes |
-| Tracking | `tracking-wide` | 0.16em | hero subtitle |
+| Tracking | `tracking-wide` | 0.2em | hero subtitle |
 | Radius | `radius-xs` | 4 px | checkbox |
-| | `radius-sm` | 12 px | icon buttons, small photos |
-| | `radius-md` | 16 px | swatches, fields, card icon |
-| | `radius-lg` | 20 px | panels, cards, photos |
-| | `radius-xl` | 28 px | header, hero photo |
+| | `radius-sm` | 8 px | spacing squares |
+| | `radius-md` | 12 px | icon buttons, corner brackets |
+| | `radius-lg` | 16 px | swatches, fields, card icon |
+| | `radius-xl` | 20 px | panels, cards, photos |
+| | `radius-2xl` | 28 px | header, hero photo |
 | | `radius-full` | 999 px | buttons, tags, nav items |
 | Spacing | 8 pt scale | 8, 16, 24, 32, 48 | gaps and padding, with 4 for fine tuning |
 | Size | `control-sm`, `control-md`, `control-lg` | 32, 40, 48 px | tags; buttons, fields, icon buttons; header controls |
-| Stroke | `stroke`, `stroke-bold` | 1 px, 2 px | borders; corner brackets and focus ring |
+| Stroke | `thin`, `icon`, `bold` | 1, 1.5, 2 px | borders; large icons; corner brackets and focus ring |
 | Glow | `glow-streak` | teal center fading through mint to clear, 24 × 190 px, rotated 35°, 8 px blur | the two hero streaks |
 | | `glow-line` | `teal-vivid` to mint, 80 × 3 px | line under the hero links |
 
@@ -100,7 +102,7 @@ Tailwind's default colors, radii, shadows and text sizes are cleared (`--color-*
 | Component | Variants and content | States |
 |---|---|---|
 | `Button` | `primary` ink with cream text, `action` yellow, `outline`, `ghost` mint-soft; optional icon; renders a link when given `href` | rest, hover, focus, pressed, disabled, loading |
-| `IconButton` | `square` (radius-sm, `line`) and `round` (bell, card arrow); label required for screen readers | rest, hover, focus, pressed, disabled |
+| `IconButton` | `square` (radius-md, `line`) and `round` (bell, card arrow); label required for screen readers | rest, hover, focus, pressed, disabled |
 | `Pill` | `mint`, `stone`, `outline`, `quiet`, `credits`; optional icon or teal dot | static |
 | `RatioPicker` | 1:1, 4:5, 16:9 as native radio buttons | rest, hover, focus, selected, disabled |
 | `TextField` | leading icon, label (visually hidden in the image), `password` adds the show/hide eye | rest, hover, focus, filled, error with message, disabled |
@@ -133,7 +135,7 @@ To show hover, focus and pressed side by side, three custom Tailwind variants ma
 
 24 px page margin, 24 px between panels, cream background throughout.
 
-1. **Header bar**, 76 px high, `radius-xl`, 1 px `line-strong` border. Logo left. STUDIO (cube) and PRICING (tag, selected) in the center. Right: teal bolt with "240 CREDITS", bell, avatar, chevron.
+1. **Header bar**, 76 px high, `radius-2xl`, 1 px `line-strong` border. Logo left. STUDIO (cube) and PRICING (tag, selected) in the center. Right: teal bolt with "240 CREDITS", bell, avatar, chevron.
 2. **Hero**, 260 px high, no border, brackets at all four corners. Left: "DESIGN / SYSTEM" at `text-hero`, below it "THE VISUAL LANGUAGE OF ADMUSE", with a faint 1 px circle and diagonal line behind and one glow streak on each side. Center right: portrait, 446 × 247. Right: four links, `glow-line` below them, vertical barcode at the edge.
 3. **Color palette** (575 px) and **Typography** (the rest). Five swatches, 94 × 80, with name and hex; only cream has a border. Typography has three columns split by vertical dividers: a large "Aa"; "Space Grotesk (Display)" and "Inter (Body)" with their notes; H1 HEADLINE "48 / Bold", H2 SUBHEAD "24 / Semibold", Body Text "16 / Regular".
 4. **Buttons, Pills / Tags, Form elements, Cards / Containers**, widths about 387, 304, 312, 314.
@@ -174,14 +176,14 @@ Put these in `public/design-system/`. The page picks each one up by name on refr
 
 ## Steps
 
-- [ ] 1. Install `lucide-react@1.96.0` and add the `typecheck` script. (check: `npm ls lucide-react`, typecheck passes)
-- [ ] 2. Fonts in `app/layout.tsx`, tokens in `app/globals.css`, app title "AdMuse". (check: build passes, and computed fonts and colors in the browser match the table)
-- [ ] 3. Static primitives: Logo, Pill, Panel, Photo, Avatar, CornerFrame, Barcode, Glow, Divider. (check: lint, typecheck)
-- [ ] 4. Interactive primitives: Button, IconButton, RatioPicker, TextField, Checkbox, ActionCard, NavItem, TopNavLink, then the header. (check: lint, typecheck)
-- [ ] 5. `/design-system`, the part that mirrors the image. (check: screenshot at 1440 px beside the image)
-- [ ] 6. States and Tokens sections, and the phone layout. (check: screenshot at 390 px, no sideways scroll)
-- [ ] 7. Compare, list the differences, fix, repeat. (check: only accepted differences are left)
-- [ ] 8. Prove the page is missing in production, then close out. (check: `next start` returns 404)
+- [x] 1. Install `lucide-react@1.96.0` and add the `typecheck` script. (check: `npm ls lucide-react`, typecheck passes)
+- [x] 2. Fonts in `app/layout.tsx`, tokens in `app/globals.css`, app title "AdMuse". (check: build passes, and computed fonts and colors in the browser match the table)
+- [x] 3. Static primitives: Logo, Pill, Panel, Photo, Avatar, CornerFrame, Barcode, Glow, Divider. (check: lint, typecheck)
+- [x] 4. Interactive primitives: Button, IconButton, RatioPicker, TextField, Checkbox, ActionCard, NavItem, TopNavLink, then the header. (check: lint, typecheck)
+- [x] 5. `/design-system`, the part that mirrors the image. (check: screenshot at 1440 px beside the image)
+- [x] 6. States and Tokens sections, and the phone layout. (check: screenshot at 390 px, no sideways scroll)
+- [x] 7. Compare, list the differences, fix, repeat. (check: only accepted differences are left)
+- [x] 8. Prove the page is missing in production, then close out. (check: `next start` returns 404)
 
 ## Files
 
@@ -209,12 +211,23 @@ Put these in `public/design-system/`. The page picks each one up by name on refr
 
 - The white tick on teal has low contrast (1.85:1). It is built as drawn, and the checked state is also exposed to screen readers. An ink tick would be 10.34:1.
 - Side by side comparison stays weaker until the photos arrive.
-- The folder is not a git repository, so steps can't be committed until the user runs or approves `git init`.
 
 ## Result
 
-Filled at close-out.
+Shipped as planned: tokens, 17 primitives, the header, and `/design-system`, which answers 404 in production.
+
+Differences from the plan:
+
+- Added tokens the measurements called for: an 8 px radius (`radius-sm`, so the larger names moved up one step), `text-lead` for the hero subtitle, a 1.5 px icon stroke, hover shades, and the `wide` breakpoint (1416 px) where the full desktop layout starts. `tracking-wide` became 0.2em.
+- Between 390 and 1440 px the hero first ran off the page, so widths of 768, 1024, 1280 and 1400 px were checked too.
+- `app/chats/[chatId]/page.tsx` was an empty file that broke typecheck and build. With the user's approval it now returns a 404 until the chat feature is built.
+- `app/page.tsx` moved from the starter's colors to our tokens.
+- Work was committed at the end in three commits, not after each step.
+
+Remaining differences from the image: Space Grotesk letterforms, printed hex colors, H1 at a true 48 px (its row is 26 px taller), unmarked zeros (the marked zero had no effect with the loaded font), lucide's icon shapes, no tiny digits beside the vertical barcode, and mint blocks until the photos arrive.
+
+One pass prompt: "Build the design system from admuse-design-system.png at /design-system, development only. Use Space Grotesk, Inter, the printed hex codes and lucide-react, leave mint blocks for photos, and check every width from 390 to 1440 px."
 
 ## What we learned
 
-Filled at close-out.
+A design system is one source of truth: change the yellow token once and the button, the nav item and the swatch all change. A design image can disagree with its own labels, so decide early which one wins. Checking only the two target widths hides breakage in between.

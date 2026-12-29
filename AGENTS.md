@@ -17,7 +17,7 @@ This file is the project's memory and holds every decision that is still true. E
 
 ## Brand
 
-- Look. Cream backgrounds, ink type, and yellow only for the main action. Once the design system exists, its tokens are the source of truth.
+- Look. Cream backgrounds, ink type, and yellow only for the main action and the selected side navigation item, because the design draws both. Fonts are Space Grotesk (display) and Inter (body), because the design names them.
 - Voice. Short, plain and confident. Never invent testimonials, logos or usage numbers.
 
 ## Commands
@@ -26,7 +26,7 @@ This file is the project's memory and holds every decision that is still true. E
 nvm use                                # Node 24 (.nvmrc), because Prisma 8 wants Node 22.18, 24.11 or 26
 npm run dev                            # starts the app on localhost port 3000
 npm run lint
-npm run typecheck                      # tsc --noEmit (add the script if missing)
+npm run typecheck                      # tsc --noEmit
 npm run build
 npx prisma contract emit               # after any change to the contract
 npx prisma migration plan --name <what>   # plan a migration from the contract, then commit it
@@ -63,7 +63,7 @@ Each kind of data has one source of truth. Ask before moving a responsibility.
 - **Images.** Cloudinary makes and stores every pixel. All calls are in `lib/cloudinary/`, and jobs only call its start, check and find. There is no fake image provider.
 - **Jobs.** `lib/jobs/` claims, starts, completes, fails and sweeps, and once billing is built it also reserves (the message first, then a conditional charge). The `Generation` table is the queue and the ledger. Jobs run in `after()` once the transaction commits and check Cloudinary every 2 s, and the studio polls a narrow route per message every 2 s.
 - **Actions.** `lib/actions/` maps each pill to its provider call and credit cost.
-- **UI.** Primitives are in `components/ui/` and tokens are in `app/globals.css` (`@theme`). No raw colors, fonts or radii anywhere else.
+- **UI.** Primitives are in `components/ui/` and tokens are in `app/globals.css` (`@theme`), which is the source of truth. No raw colors, fonts or radii anywhere else. Tailwind's default colors, fonts, text sizes and radii are cleared, so a class like `bg-zinc-50` does nothing. `/design-system` shows every token, component and state in development and is a 404 in production. It has no user data and no `requireUserId()`, so `proxy.ts` must allow it in development.
 
 ## Design invariants
 
@@ -102,7 +102,7 @@ Correctness rests on these. Never break one without asking. Every plan says whic
 Designs arrive as images attached to the prompt. Pages match them in layout, spacing, colors, type, radii, icons and copy.
 
 - A UI plan describes the design well enough to build without the image. Map every value to a token and list the missing ones as proposed tokens.
-- Icons come from the chosen library.
+- Icons come from `lucide-react` (pinned to 1.96.0), because it is closest to the drawn icons.
 - For photos the design shows but the repo lacks (product shots, ad examples, avatars), ask in the question panel before building whether the user will provide them or you should use free stock images (Unsplash, Picsum) for now. Mark stock images as placeholders, list them in the plan, and allow their host in `next.config.ts`.
 - Anything without a data source yet is a decision in the plan, and is never faked. Designs are desktop, so derive the phone layouts and list the choices.
 - After building, screenshot at 1440 px and 390 px, compare, list the differences, fix them, and repeat.
@@ -163,3 +163,32 @@ End every code change with these headings, and leave out the empty ones.
 - Schema changes come with a committed migration, and `npx prisma migration status` is clean.
 - Data pages handle loading, empty and error states, and the UI matches its design at 1440 px and 390 px.
 - Every new entry point checks session, input and ownership, and every paid path refunds on failure.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+<!-- BEGIN:nextjs-agent-feedback -->
+
+## Report Next.js feedback
+
+The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+
+During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
+
+- Crashes, hangs, OOMs, or unexpected slowness
+- Incorrect behavior, output, errors, or diagnostics
+- Missing, unclear, or conflicting documentation
+- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
+
+Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
+
+Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
+
+Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+
+<!-- END:nextjs-agent-feedback -->
